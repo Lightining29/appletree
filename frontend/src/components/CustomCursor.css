@@ -1,0 +1,55 @@
+.custom-cursor-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 999999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.custom-cursor-container.visible {
+  opacity: 1;
+}
+
+/* Individual magical trail particle */
+.cursor-particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate3d(-50%, -50%, 0);
+  top: 0;
+  left: 0;
+  mix-blend-mode: screen;
+  box-shadow: 0 0 8px rgba(168, 85, 247, 0.25);
+  will-change: transform;
+}
+
+/* First dot (pointer tip) - Blends with difference mode */
+.cursor-particle:first-child {
+  mix-blend-mode: difference;
+  background-color: #ffffff;
+  box-shadow: none;
+}
+
+/* Hover effect - Shift trail colors to custom green/blue glow */
+.cursor-particle.hovered {
+  background: linear-gradient(135deg, var(--blue-accent), #10b981) !important;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
+}
+
+.cursor-particle.hovered:first-child {
+  background: #ffffff !important;
+}
+
+/* Hide browser cursor on larger screen devices */
+@media (min-width: 1024px) {
+  body {
+    cursor: none;
+  }
+  a, button, .project-card, .service-card, .faq-item, input, textarea, select {
+    cursor: none;
+  }
+}

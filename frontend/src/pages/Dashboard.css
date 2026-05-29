@@ -1,0 +1,365 @@
+.dashboard-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 10rem 0 6rem;
+  background-color: var(--bg-primary);
+}
+
+.dashboard-container {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* Sidebar Styling */
+.dashboard-sidebar {
+  padding: 2.5rem 1.5rem;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.sidebar-profile {
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 2rem;
+}
+
+.profile-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-color), var(--blue-accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: white;
+  margin: 0 auto 1rem;
+}
+
+.profile-role {
+  font-size: 0.8rem;
+  color: var(--accent-hover);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sidebar-menu button {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.sidebar-menu button:hover, .sidebar-menu button.active {
+  color: white;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.sidebar-menu button.active {
+  border-left: 3px solid var(--accent-color);
+  background: rgba(168, 85, 247, 0.05);
+}
+
+/* Main Panel */
+.dashboard-content {
+  padding: 3.5rem;
+  border-radius: 16px;
+  min-height: 550px;
+}
+
+.tab-panel h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.5px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+/* Stats Overview */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.stat-box {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 2rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.stat-box:hover {
+  border-color: rgba(168, 85, 247, 0.25);
+  transform: translateY(-2px);
+}
+
+.stat-icon {
+  color: var(--accent-color);
+}
+
+.stat-box h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.stat-box p {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.overview-recent {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 2.5rem;
+}
+
+.recent-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.empty-panel {
+  text-align: center;
+  padding: 4rem;
+  color: var(--text-secondary);
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  font-size: 1rem;
+}
+
+/* Table styling */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.dash-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.dash-table th {
+  padding: 1rem 1.25rem;
+  color: white;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.dash-table td {
+  padding: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.9rem;
+  vertical-align: top;
+}
+
+.table-role-badge {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.table-resume-text {
+  max-width: 250px;
+  white-space: normal;
+  word-break: break-word;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-flex;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-badge.pending {
+  background: rgba(249, 115, 22, 0.1);
+  border: 1px solid rgba(249, 115, 22, 0.2);
+  color: #ffedd5;
+}
+
+.status-badge.reviewed {
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  color: #f3e8ff;
+}
+
+.status-badge.accepted {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  color: #dcfce7;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.act-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.review-btn {
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  color: var(--accent-hover);
+}
+
+.review-btn:hover {
+  background: var(--accent-color);
+  color: white;
+}
+
+.accept-btn {
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #4ade80;
+}
+
+.accept-btn:hover {
+  background: #22c55e;
+  color: white;
+}
+
+.delete-btn {
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+}
+
+.delete-btn:hover {
+  background: #ef4444;
+  color: white;
+}
+
+@media (max-width: 992px) {
+  .dashboard-container {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+  .sidebar-profile {
+    border-bottom: none;
+    padding-bottom: 0;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .profile-avatar {
+    margin: 0;
+  }
+  .sidebar-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .sidebar-menu button {
+    padding: 0.65rem 1rem;
+    font-size: 0.85rem;
+  }
+  .sidebar-menu button.active {
+    border-left: none;
+    border-bottom: 3px solid var(--accent-color);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-page {
+    padding: 7rem 0 3rem;
+  }
+  .dashboard-content {
+    padding: 2rem 1.25rem;
+  }
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .stat-box {
+    padding: 1.25rem;
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+  .stat-box h3 {
+    font-size: 1.4rem;
+  }
+  .tab-panel h2 {
+    font-size: 1.4rem;
+  }
+  .dash-table th,
+  .dash-table td {
+    padding: 0.75rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .dashboard-page {
+    padding: 5rem 0 2rem;
+  }
+  .dashboard-content {
+    padding: 1.5rem 1rem;
+  }
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .grid-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .sidebar-menu {
+    gap: 0.5rem;
+  }
+  .sidebar-menu button {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+    gap: 0.5rem;
+  }
+}
